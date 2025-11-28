@@ -1,0 +1,173 @@
+/* asset/css/style.css */
+
+/* 1. Fonts & Variables */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #1e293b;
+    --bg-color: #f3f4f6;
+    --text-color: #374151;
+    --border-color: #d1d5db;
+    --success-color: #dcfce7;
+    --success-text: #166534;
+    --danger-color: #fee2e2;
+    --danger-text: #991b1b;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* 2. Navbar */
+.navbar {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.navbar-brand, .nav-link { color: white !important; }
+
+/* 3. Containers & Cards */
+.container-main { max-width: 1200px; margin: 0 auto; }
+.container-form { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+.card-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 30px;
+}
+
+/* Login Card */
+.login-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    margin: auto;
+}
+
+/* 4. Forms & Inputs */
+label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* รวม input ทุกประเภทให้ดีไซน์เหมือนกัน */
+input[type="text"], 
+input[type="number"], 
+input[type="date"], 
+input[type="time"], 
+input[type="password"], 
+input[type="file"], /* <-- เพิ่มอันนี้ให้แล้ว */
+select, 
+textarea, 
+.flatpickr-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    background-color: white;
+    margin-bottom: 15px;
+}
+
+/* ปรับแต่งช่องอัปโหลดไฟล์เฉพาะ */
+input[type="file"] {
+    padding: 8px;
+    background-color: #f9fafb;
+    cursor: pointer;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* --- Wrapper ไอคอนหน้า Login (แก้ให้ตรงกลางเป๊ะแล้ว) --- */
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
+.input-wrapper i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%); /* จัดกึ่งกลางแนวตั้ง */
+    color: #9ca3af;
+    z-index: 10;
+    pointer-events: none;
+    font-size: 1rem;
+    line-height: 1;
+}
+.input-wrapper input {
+    padding-left: 40px; /* เว้นที่ให้ไอคอน */
+    margin-bottom: 0;
+}
+.input-wrapper:focus-within i { color: var(--primary-color); }
+
+/* Time Group */
+.time-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.time-group input { flex: 1; margin-bottom: 0; }
+
+/* 5. Buttons */
+button[type="submit"], .btn-primary-custom {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+button[type="submit"]:hover { background-color: var(--primary-hover); }
+
+.btn-back, .back-link {
+    text-decoration: none; color: #64748b; font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 5px; transition: color 0.2s;
+}
+.btn-back:hover { color: var(--primary-color); }
+
+/* 6. Table Styles */
+.table-responsive { overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; background: white; }
+th, td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { background-color: #f8fafc; font-weight: 600; color: var(--text-color); }
+
+/* 7. Status Badges */
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+.badge-type { background-color: #e0f2fe; color: #0369a1; }
+.status-active { background-color: var(--success-color); color: var(--success-text); }
+.status-cancelled { background-color: var(--danger-color); color: var(--danger-text); }
+.text-detail { white-space: normal; min-width: 200px; max-width: 350px; color: #4b5563; }
+
+/* 8. FullCalendar Customization */
+.fc-event {
+    cursor: pointer; border-radius: 6px !important; border: none !important;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1); margin-bottom: 2px !important;
+    transition: all 0.2s ease-in-out;
+}
+.fc-event:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 5px 10px rgba(0,0,0,0.15); z-index: 10; }
+.fc-event:active { transform: scale(0.95); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+.fc-event-main { padding: 4px 6px; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.fc-col-header-cell-cushion, .fc-daygrid-day-number { text-decoration: none !important; color: var(--text-color); font-weight: 600; }
+.fc-col-header-cell-cushion:hover, .fc-daygrid-day-number:hover { color: var(--primary-color); }
